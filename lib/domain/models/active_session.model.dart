@@ -28,7 +28,9 @@ class ActiveSession {
   }
 
   bool finished(DateTime now) {
-    if (isPaused) return false;
+    if (isPaused) {
+      return false;
+    }
 
     return now.millisecondsSinceEpoch >= endTime;
   }

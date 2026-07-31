@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:pomopomo/utils/result.dart';
+import 'result.dart';
 
 typedef CommandAction0<T> = Future<Result<T>> Function();
 typedef CommandAction1<T, A> = Future<Result<T>> Function(A);
@@ -20,7 +20,9 @@ abstract class Command<T> extends ChangeNotifier {
   }
 
   Future<void> _execute(CommandAction0<T> action) async {
-    if (_running) return;
+    if (_running) {
+      return;
+    }
 
     _running = true;
     _result = null;
