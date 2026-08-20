@@ -1,4 +1,4 @@
-.PHONY: clean build-dev run-test run-test-cov analyze check
+.PHONY: clean build-dev run-test run-test-cov cov-html analyze check
 
 
 # FRESHUP
@@ -14,8 +14,7 @@ clean:
 # BUILD
 build-dev: clean
 	@echo "Building for Development..."
-	flutter build apk \
-		--dart-define-from-file=lib/config/envs/dev.json
+	flutter build apk
 	@echo "Build for Development completed!"
 
 
@@ -26,7 +25,10 @@ run-test:
 	@echo "Tests completed!"
 
 run-test-cov:
-	flutter test --coverage
+	./tool/cov.sh
+
+cov-html:
+	./tool/cov.sh --html
 
 # CHORE
 analyze:

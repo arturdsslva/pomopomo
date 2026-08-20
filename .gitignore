@@ -31,7 +31,6 @@ migrate_working_dir/
 .pub-cache/
 .pub/
 /build/
-/coverage/
 
 # Symbolication related
 app.*.symbols
@@ -46,3 +45,5 @@ app.*.map.json
 
 #COV
 coverage/
+# gerado por tool/cov.sh a cada rodada
+test/coverage_helper_test.dart
