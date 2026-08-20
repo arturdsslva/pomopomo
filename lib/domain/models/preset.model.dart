@@ -68,4 +68,27 @@ class Preset {
       updatedAt: updatedAt ?? this.updatedAt,
     );
   }
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Preset &&
+          other.id == id &&
+          other.name == name &&
+          other.focusMin == focusMin &&
+          other.shortStopMin == shortStopMin &&
+          other.longStopMin == longStopMin &&
+          other.pomosUntilLongStop == pomosUntilLongStop &&
+          other.updatedAt == updatedAt;
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    name,
+    focusMin,
+    shortStopMin,
+    longStopMin,
+    pomosUntilLongStop,
+    updatedAt,
+  );
 }

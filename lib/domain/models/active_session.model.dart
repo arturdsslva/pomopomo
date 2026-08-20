@@ -94,7 +94,7 @@ class ActiveSession {
           other.endTime == endTime &&
           other.pausedTime == pausedTime &&
           other.pomosInCycle == pomosInCycle &&
-          preset == preset;
+          other.preset == preset;
 
   @override
   int get hashCode =>

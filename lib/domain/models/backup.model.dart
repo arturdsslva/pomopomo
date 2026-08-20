@@ -20,8 +20,12 @@ class Backup {
     schemaVersion: json['schemaVersion'],
     createdAt: json['createdAt'],
     appVersion: json['appVersion'],
-    presets: json['presets'],
-    sessions: json['sessions'],
+    presets: (json['presets'] as List)
+        .map((p) => Preset.fromJson(p as Map<String, dynamic>))
+        .toList(),
+    sessions: (json['sessions'] as List)
+        .map((s) => Session.fromJson(s as Map<String, dynamic>))
+        .toList(),
   );
 
   Map<String, dynamic> toJson() => {
