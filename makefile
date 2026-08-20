@@ -1,3 +1,6 @@
+.PHONY: clean build-dev run-test run-test-cov analyze check
+
+
 # FRESHUP
 clean:
 	@echo "Cleaning..."
@@ -19,12 +22,15 @@ build-dev: clean
 # TESTS
 run-test:
 	@echo "Running tests..."
-	flutter test --coverage
-	lcov --summary coverage/lcov.info
+	flutter test
 	@echo "Tests completed!"
 
-coverage-test: run-test
-	@echo "Generating coverage report..."
-	genhtml coverage/lcov.info -o coverage/html
-	xdg-open coverage/html/index.html
-	@echo "Coverage report generated at coverage/html/index.html"
+run-test-cov:
+	flutter test --coverage
+
+# CHORE
+analyze:
+	flutter analyze
+
+# DoD
+check: analyze run-test-cov
