@@ -144,4 +144,23 @@ void main() {
       expect(s2Copy.preset.name, equals(s2.preset.name));
     });
   });
+  group('preset in equality -', () {
+    test('sessions differing only by preset are not equal', () {
+      final s1 = running();
+      final s2 = running().copyWith(
+        preset: Preset.classic.copyWith(name: 'outro'),
+      );
+
+      expect(s1.preset, isNot(equals(s2.preset)));
+      expect(s1, isNot(equals(s2)));
+    });
+
+    test('json roundtrip keeps both == and hashCode', () {
+      final session = running();
+      final restored = ActiveSession.fromJson(session.toJson());
+
+      expect(restored, equals(session));
+      expect(restored.hashCode, equals(session.hashCode));
+    });
+  });
 }
